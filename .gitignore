@@ -34,9 +34,12 @@
 !/entry/src/main/resources/rawfile/assets/fonts/zh_CN/
 /entry/src/main/resources/rawfile/assets/ASSETS_VERSION
 
-# --- 宣传素材：渲染脚本入库，截图与成品不入库（含暴雪游戏画面）---
+# --- 宣传素材：仓库页要显示图标与宣传图，这两组入库；真机原始截图仍不入库 ---
+# store/ 里的成品含暴雪游戏画面，只用于说明界面，不属于分发包（见 README 商标段）。
 /tools/promo/promo_src/
-/store/
+/store/*
+!/store/icon/
+!/store/promo/
 
 # --- Python ---
 __pycache__/
