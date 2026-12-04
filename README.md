@@ -83,7 +83,7 @@ hdc app install HDevilutionX-1.0.0.hap
 - `AppScope/` — 应用级配置与分层图标
 - `entry/` — HarmonyOS 应用（ArkTS 界面、游戏文件导入、随包素材与许可文本）
 - `DevilutionX-ohos/` — DevilutionX 引擎源码，含本移植的 OHOS 平台层与九处补丁
-- `third_party/` — 本项目实际编译的第三方源码
+- `third_party/` — 随仓库分发的第三方源码：带本项目改动的 SDL3，以及原样拷贝的 SDL3_mixer 与 libsmackerdec
 - `ohos/` — 构建脚本、工具链文件、中文文案与许可文本的单源生成器
 - `tools/promo/` — 宣传图渲染脚本（源截图不入库）
 - `store/` — 仓库页与宣传用的图标、宣传图
@@ -91,8 +91,11 @@ hdc app install HDevilutionX-1.0.0.hap
 
 其中 **SDL3** 带为本平台追加的改动（视频、音频、输入、虚拟文件系统通道），逐条列在
 [third_party/SDL3/OHOS_PATCHES.md](third_party/SDL3/OHOS_PATCHES.md)；**SDL3_mixer**
-是上游 `release-3.2.4` 的原样拷贝，一处未改（与上游 tarball `diff -rq` 零差异）；
-**libsmackerdec** 因静态链入而把源码随仓库一起带上，重新链接该库的材料齐备。
+是上游 `release-3.2.4` 的原样拷贝，一处未改（与上游 tarball 逐个文件比对，424 个文件零差异）；
+**libsmackerdec** 因静态链入而把源码随仓库一起带上，重新链接该库的材料齐备。其余依赖
+（bzip2、fmt、libpng、Lua、magic_enum、mpqfs、SheenBidi、sol2、SDL3_image、unordered_dense）
+由 `ohos/fetch_deps.py` 按脚本内固定的上游标签取回，不随仓库分发，许可全文仍逐项列在
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 ## 开源许可
 

@@ -3,8 +3,9 @@ HDevilutionX 随包许可文本 / bundled license texts
 
 生成方式：`python3 ohos/tools/make_licenses.py`（脚本在本目录的上一级 tools 下）。
 本目录里的每一份文本都逐字取自构建实际使用的源文件，因此不会与链入的库脱节；
-只有 Lua 的 MIT 文本与 LLVM 例外条款不在工作区内，它们存放于 ohos/Licenses，
-并在文件头记录了来源。
+只有 Lua 的 MIT 文本与 LLVM 例外条款不是从就地编译的文件里直接取出的——Lua 的正文在
+`ohos/fetch_deps.py` 取回的上游包内，LLVM 例外条款来自 llvm.org——这两份抄录在
+ohos/Licenses，并在文件头记录了来源。
 
 游戏内「关于与许可」页（主菜单 -> 关于与许可）是这些条款的摘要与索引；本目录是
 其全文。Sustainable Use License 与 SIL Open Font License 都要求「取得副本的人也
@@ -30,7 +31,7 @@ magic_enum-mit.txt                           magic_enum - MIT license - Daniil G
 unordered-dense-mit.txt                      unordered_dense - MIT license - Martin Leitner-Ankerl
 picosha2-mit.txt                             PicoSHA2 - MIT license - okdshin
 tl-expected-cc0.txt                          tl::expected - CC0 1.0 Universal（公共领域奉献） - Sy Brand
-dr_mp3-public-domain-or-mit0.txt             dr_mp3 - 公有领域或 MIT-0（二选一） - Joshua Atkinson
+dr_mp3-public-domain-or-mit0.txt             dr_mp3 - 公有领域或 MIT-0（二选一） - David Reid（mackron）
 zlib-zlib-license.txt                        zlib - zlib license - Jean-loup Gailly and Mark Adler
 libcxx-apache-2.0-with-llvm-exception.txt    libc++ - Apache License 2.0 with LLVM exception - the LLVM Project
 

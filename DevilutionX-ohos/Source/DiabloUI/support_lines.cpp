@@ -68,7 +68,7 @@ const char *const SupportLines[] = {
 	N_("	unordered_dense - MIT license - Martin Leitner-Ankerl"),
 	N_("	PicoSHA2 - MIT license - okdshin"),
 	N_("	tl::expected - CC0 1.0 Universal - Sy Brand"),
-	N_("	dr_mp3 - public domain or MIT-0 - Joshua Atkinson"),
+	N_("	dr_mp3 - public domain or MIT-0 - David Reid"),
 	N_("	zlib - zlib license - Jean-loup Gailly and Mark Adler, supplied by the system runtime"),
 	N_("	libc++ - Apache License 2.0 with LLVM exception - the LLVM Project"),
 	"",

@@ -1,7 +1,7 @@
 HDevilutionX bundled license text
-Component: dr_mp3 - 公有领域或 MIT-0（二选一） - Joshua Atkinson
+Component: dr_mp3 - 公有领域或 MIT-0（二选一） - David Reid（mackron）
 Taken verbatim from: third_party/SDL3_mixer/src/dr_libs/dr_mp3.h
-Note: 双许可文本取自源文件内的 LICENSE 注释块。
+Note: 双许可文本取自源文件内的 LICENSE 注释块，署名取自同一文件头部与该块内的 「Copyright 2023 David Reid」。
 ================================================================
 
 This software is available as a choice of the following licenses. Choose

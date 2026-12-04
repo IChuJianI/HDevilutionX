@@ -18,9 +18,11 @@ cannot drift away from what was linked:
   * the upstream license files under ``DevilutionX-ohos/Packaging/resources``,
   * the license comments shipped inside the vendored header-only libraries.
 
-Only Lua's MIT text and the LLVM exception are not in this workspace (the Lua
-checkout here is a CMake wrapper whose README omits the license body), so those
-two live in ``ohos/Licenses`` with their source recorded there. ``ohos/Licenses``
+Only two texts are transcribed instead of copied out of a file the build compiles
+in place: Lua's MIT body, which lives at the end of ``lua.h`` inside the tarball
+``ohos/fetch_deps.py`` fetches (the ``3rdParty/Lua`` checkout in this repository is
+a CMake wrapper without it), and the LLVM exception from llvm.org. Those two live
+in ``ohos/Licenses`` with their source recorded there. ``ohos/Licenses``
 also holds the Noto notice, which is transcribed from the font on the device: an
 OFL notice has to name the font it came from, and the upstream OFL file in this
 repository opens with the copyright line of the Charis font instead.
@@ -79,9 +81,10 @@ COMPONENTS = [
          use="音频混音与解码（链入 libmain.so）", lic="zlib license",
          copy="Sam Lantinga and contributors",
          src=["third_party/SDL3_mixer/LICENSE.txt"],
-         note="本构建只启用 WAV/RAW/MP3 解码，未启用 midi/flac/ogg/opus。"
-              "third_party/SDL3_mixer 是上游 libsdl-org/SDL_mixer tag release-3.2.4 的原样拷贝，"
-              "逐文件比对零差异，因此没有 zlib 第 2 条意义上的改动需要标注。"),
+         note="本构建只启用 RAW、WAV 与 MP3（dr_mp3）三个解码器，midi/flac/ogg/opus/"
+              "mod/wavpack 全部关闭。third_party/SDL3_mixer 是上游 libsdl-org/SDL_mixer "
+              "tag release-3.2.4 的原样拷贝：424 个文件逐个比对，既无缺少也无多余、内容"
+              "零差异，因此没有 zlib 第 2 条意义上的改动需要标注。"),
     dict(name="SDL3_image", out="sdl3_image-zlib.txt",
          use="图像解码（链入 libmain.so）", lic="zlib license",
          copy="Sam Lantinga and contributors",
@@ -95,7 +98,10 @@ COMPONENTS = [
          use="脚本引擎（链入 libmain.so）", lic="MIT license",
          copy="Lua.org, PUC-Rio",
          src=["ohos/Licenses/lua-5.4-mit.txt"],
-         note="本仓库的 Lua 检出是 CMake 包装、未附许可正文，故文本存于 ohos/Licenses。"),
+         note="构建编译的是 `ohos/fetch_deps.py` 按固定标签取回的上游 Lua 5.4.7，其 MIT "
+              "正文写在该包内 `include/lua.h` 末尾；本仓库的 "
+              "`DevilutionX-ohos/3rdParty/Lua/` 只是 CMake 包装、不含许可正文，所以这份文本"
+              "抄录在 ohos/Licenses 里随仓库分发。"),
     dict(name="fmt", out="fmt-mit.txt",
          use="字符串格式化（链入 libmain.so）", lic="MIT license",
          copy="Victor Zverovich and {fmt} contributors",
@@ -144,9 +150,10 @@ COMPONENTS = [
          note="奉献声明取自该头文件顶部的注释。"),
     dict(name="dr_mp3", out="dr_mp3-public-domain-or-mit0.txt",
          use="MP3 解码（SDL3_mixer 内置）", lic="公有领域或 MIT-0（二选一）",
-         copy="Joshua Atkinson",
+         copy="David Reid（mackron）",
          src=["@kw:third_party/SDL3_mixer/src/dr_libs/dr_mp3.h"],
-         note="双许可文本取自源文件内的 LICENSE 注释块。"),
+         note="双许可文本取自源文件内的 LICENSE 注释块，署名取自同一文件头部与该块内的 "
+              "「Copyright 2023 David Reid」。"),
     dict(name="zlib", out="zlib-zlib-license.txt",
          use="压缩（由系统运行库提供，未打包进 HAP）", lic="zlib license",
          copy="Jean-loup Gailly and Mark Adler",
@@ -168,8 +175,9 @@ INDEX = """HDevilutionX 随包许可文本 / bundled license texts
 
 生成方式：`python3 ohos/tools/make_licenses.py`（脚本在本目录的上一级 tools 下）。
 本目录里的每一份文本都逐字取自构建实际使用的源文件，因此不会与链入的库脱节；
-只有 Lua 的 MIT 文本与 LLVM 例外条款不在工作区内，它们存放于 ohos/Licenses，
-并在文件头记录了来源。
+只有 Lua 的 MIT 文本与 LLVM 例外条款不是从就地编译的文件里直接取出的——Lua 的正文在
+`ohos/fetch_deps.py` 取回的上游包内，LLVM 例外条款来自 llvm.org——这两份抄录在
+ohos/Licenses，并在文件头记录了来源。
 
 游戏内「关于与许可」页（主菜单 -> 关于与许可）是这些条款的摘要与索引；本目录是
 其全文。Sustainable Use License 与 SIL Open Font License 都要求「取得副本的人也
@@ -253,9 +261,12 @@ Diablo 与 Blizzard Entertainment 是 Blizzard Entertainment, Inc. 在美国和/
 拿到条款文本；修改过的副本必须注明已被修改。本应用满足上述条件——不出售、不捆绑付费
 服务、不含广告；构建脚本（`ohos/build_native.sh`、`ohos/fetch_deps.py`、
 `ohos/toolchain-ohos.cmake`、`ohos/tools/`）与全部源码同仓库提供，游戏内「关于与许可」
-页开头即为本移植的修改声明。需要随附源码的第三方组件也已在仓库内：改过的 SDL3 与
-SDL3_mixer 在 `third_party/`，LGPL 的 libsmackerdec 全部源码在
-`third_party/libsmackerdec/`。
+页开头即为本移植的修改声明。需要随附源码的第三方组件也已在仓库内：本项目改动过的 SDL3
+在 `third_party/SDL3/`（逐条改动见 `third_party/SDL3/OHOS_PATCHES.md`），未作改动的
+SDL3_mixer 与 LGPL 的 libsmackerdec 分别是上游 tag `release-3.2.4`、`0aaaf8c9` 的原样
+拷贝。其余依赖（bzip2、fmt、libpng、Lua、magic_enum、mpqfs、SheenBidi、sol2、
+SDL3_image、unordered_dense）不随仓库分发，由 `ohos/fetch_deps.py` 按脚本内固定的上游
+标签从 codeload.github.com 取回，任何人执行同一条命令得到的是同一批文件。
 
 移植作者：李晨（Li Chen）
 本项目地址：github.com/IChuJianI/HDevilutionX
@@ -406,8 +417,10 @@ def write_bundle(out_dir):
 
 
 def write_notices(path):
-    table = "\n".join("| %s | %s | %s | %s | `licenses/%s` |"
-                      % (c["name"], c["use"], c["lic"], c["copy"], c["out"])
+    licdir = "entry/src/main/resources/rawfile/licenses"
+    table = "\n".join("| %s | %s | %s | %s | [licenses/%s](%s/%s) |"
+                      % (c["name"], c["use"], c["lic"], c["copy"], c["out"],
+                         licdir, c["out"])
                       for c in COMPONENTS)
     notes = "\n".join("- **%s**：%s" % (c["name"], c["note"])
                       for c in COMPONENTS if c["note"])

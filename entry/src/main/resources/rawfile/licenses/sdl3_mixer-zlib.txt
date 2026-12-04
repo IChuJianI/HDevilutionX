@@ -1,7 +1,7 @@
 HDevilutionX bundled license text
 Component: SDL3_mixer - zlib license - Sam Lantinga and contributors
 Taken verbatim from: third_party/SDL3_mixer/LICENSE.txt
-Note: 本构建只启用 WAV/RAW/MP3 解码，未启用 midi/flac/ogg/opus。third_party/SDL3_mixer 是上游 libsdl-org/SDL_mixer tag release-3.2.4 的原样拷贝，逐文件比对零差异，因此没有 zlib 第 2 条意义上的改动需要标注。
+Note: 本构建只启用 RAW、WAV 与 MP3（dr_mp3）三个解码器，midi/flac/ogg/opus/mod/wavpack 全部关闭。third_party/SDL3_mixer 是上游 libsdl-org/SDL_mixer tag release-3.2.4 的原样拷贝：424 个文件逐个比对，既无缺少也无多余、内容零差异，因此没有 zlib 第 2 条意义上的改动需要标注。
 ================================================================
 
 Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>

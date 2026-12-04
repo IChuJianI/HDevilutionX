@@ -1044,7 +1044,7 @@ void InitOhosLogFile()
 	SDL_SetLogOutputFunction(&SdlLogToFile, /*userdata=*/SdlLogFile);
 	// The installed HAP is always at the same path with the same version, so the only
 	// way to tell a stale install from a new one is to read it back out of the log.
-	Log("OHOS port revision r33");
+	Log("OHOS port revision r34");
 }
 
 // HarmonyOS gives the player no filesystem inspector, and a save that quietly

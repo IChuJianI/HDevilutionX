@@ -15,7 +15,9 @@
 
 set -eu
 
-OHOS_SDK_NATIVE="${OHOS_SDK_NATIVE:-/data/service/hnp/hmos-clt.org/hmos-clt_1.0.0/sdk/default/openharmony/native}"
+# Same NDK root as ohos/toolchain-ohos.cmake: OHOS_SDK_NATIVE wins if set, then the
+# OHOS_NDK_ROOT that the README documents, then this machine's hmos-clt install.
+OHOS_SDK_NATIVE="${OHOS_SDK_NATIVE:-${OHOS_NDK_ROOT:-/data/service/hnp/hmos-clt.org/hmos-clt_1.0.0/sdk/default/openharmony/native}}"
 
 SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 PROJECT_DIR="$(dirname -- "$SCRIPT_DIR")"

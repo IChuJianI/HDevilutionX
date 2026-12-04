@@ -503,8 +503,8 @@ msgstr "\tPicoSHA2 - MIT 许可 - okdshin"
 msgid "\ttl::expected - CC0 1.0 Universal - Sy Brand"
 msgstr "\ttl::expected - CC0 1.0 公共领域奉献 - Sy Brand"
 
-msgid "\tdr_mp3 - public domain or MIT-0 - Joshua Atkinson"
-msgstr "\tdr_mp3 - 公有领域或 MIT-0 - Joshua Atkinson"
+msgid "\tdr_mp3 - public domain or MIT-0 - David Reid"
+msgstr "\tdr_mp3 - 公有领域或 MIT-0 - David Reid"
 
 msgid "\tzlib - zlib license - Jean-loup Gailly and Mark Adler, supplied by the system runtime"
 msgstr "\tzlib - zlib 许可 - Jean-loup Gailly 与 Mark Adler，由系统运行库提供"

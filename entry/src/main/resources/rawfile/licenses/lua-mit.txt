@@ -1,7 +1,7 @@
 HDevilutionX bundled license text
 Component: Lua 5.4 - MIT license - Lua.org, PUC-Rio
 Taken verbatim from: ohos/Licenses/lua-5.4-mit.txt
-Note: 本仓库的 Lua 检出是 CMake 包装、未附许可正文，故文本存于 ohos/Licenses。
+Note: 构建编译的是 `ohos/fetch_deps.py` 按固定标签取回的上游 Lua 5.4.7，其 MIT 正文写在该包内 `include/lua.h` 末尾；本仓库的 `DevilutionX-ohos/3rdParty/Lua/` 只是 CMake 包装、不含许可正文，所以这份文本抄录在 ohos/Licenses 里随仓库分发。
 ================================================================
 
 Lua 5.4 - MIT license
