@@ -1,0 +1,522 @@
+# HDevilutionX 移植自有的中文补充目录。
+#
+# 上游 Translations/zh_CN.po 有 47 条译文是空的或被标成 fuzzy（包括方向翻反的
+# “Decrease Brightness”），另有 34 条界面串根本没进 devilutionx.pot（商店网格
+# 界面、属性面板、控制条提示、版本行），5 条联机延迟提示包了 _() 却没进 .pot，
+# 真机上就露出英文。本文件把这些补齐，并收录 __OHOS__ 专用的导出/导入存档文案。
+#
+# 游戏正文（对白、书名、怪物名、法术名）不在这份文件里：这个 commit 已经没有
+# STBL，那些文字来自 assets/txtdata 的 TSV，渲染点直接 _()/pgettext()（见
+# Source/minitext.cpp:166、Source/monster.h:345、Source/items.cpp:1109），
+# 上游 zh_CN.po 已经译好，编译进同一个 .gmo 就生效。这里只补 TSV 里唯一没被
+# 译的两条物品名。
+#
+# 编译时由 ohos/tools/po_to_gmo.py 叠加在上游 po 之后（同 msgid 以本文件为准），
+# 上游文件保持原样，方便以后合并上游。
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "A monster type already exists for ID \"{}\"."
+msgstr "已存在 ID 为 \"{}\" 的怪物类型。"
+
+msgid "A text data entry already exists for ID \"{}\"."
+msgstr "已存在 ID 为 \"{}\" 的文本数据条目。"
+
+msgid "Automap Move Down"
+msgstr "自动地图下移"
+
+msgid "Automap Move Left"
+msgstr "自动地图左移"
+
+msgid "Automap Move Right"
+msgstr "自动地图右移"
+
+msgid "Automap Move Up"
+msgstr "自动地图上移"
+
+msgid "Basic"
+msgstr "基础"
+
+msgid "Basic items"
+msgstr "基础商品"
+
+# 物品基础名兜底：正常路径由 "Book of {:s}" 拼出，但 items.cpp:2216 在
+# _iCreateInfo == 0 时直接用 itemdat 的 name 列。
+msgid "Book of "
+msgstr "魔法之书"
+
+msgid "Bloodslayer"
+msgstr "血屠者"
+
+msgid "Buy / Sell"
+msgstr "买 / 卖"
+
+msgid "By {:s}"
+msgstr "作者：{:s}"
+
+msgid "Cannot play Multiplayer with overridden *.lua, *.tsv, or *.sol assets."
+msgstr "使用被覆盖的 *.lua、*.tsv 或 *.sol 资源时无法进行多人游戏。"
+
+msgid "Chance To Hit"
+msgstr "命中率"
+
+msgid "Could not add a class, since the maximum class number of {} has already been reached."
+msgstr "无法添加职业，职业数量已达上限 {}。"
+
+msgid "Could not add a monster, since the maximum monster type number of {} has already been reached."
+msgstr "无法添加怪物，怪物类型数量已达上限 {}。"
+
+msgid "Decrease Brightness"
+msgstr "降低屏幕亮度"
+
+msgid "Displays item info in a floating box when hovering over an item."
+msgstr "指针悬停在物品上时，用浮窗显示物品信息。"
+
+msgid "Displays the health and mana of all connected multiplayer party members."
+msgstr "显示所有联机队员的生命与法力。"
+
+msgid "ESC"
+msgstr "ESC"
+
+msgid "Ear"
+msgstr "耳朵"
+
+# 联机延迟/超时提示：源码里包了 _()，但 devilutionx.pot 根本没收录这几条
+# （见 Source/control/control_chat_commands.cpp:235-243、Source/diablo.cpp:1659），
+# 所以任何语言的 po 里都找不到，聊天窗口只能露英文。
+msgid "Echo latency: {:d} ms"
+msgstr "回显延迟：{:d} 毫秒"
+
+msgid "Latency statistics for {:s}:"
+msgstr "{:s} 的延迟统计："
+
+msgid "Player {:s} is timing out!"
+msgstr "玩家 {:s} 连接超时！"
+
+msgid "Provider latency: {:d} ms"
+msgstr "服务商延迟：{:d} 毫秒"
+
+msgid "Provider latency: {:d} ms (Relayed)"
+msgstr "服务商延迟：{:d} 毫秒（中继）"
+
+msgid "Exit to Main Menu"
+msgstr "退出到主菜单"
+
+msgid "Export Saves"
+msgstr "导出存档"
+
+msgid "Failed to open file:\n{:s}\n\n{:s}\n\nThe MPQ file(s) might be damaged. Please check the file integrity."
+msgstr "打开文件失败：\n{:s}\n\n{:s}\n\nMPQ 文件可能已损坏，请检查文件完整性。"
+
+msgid "Floating Item Info Box"
+msgstr "浮动物品信息框"
+
+msgid "Frame Rate Control"
+msgstr "帧率控制"
+
+msgid "Fully Repaired"
+msgstr "已修至满"
+
+msgid "Game Mode Settings"
+msgstr "游戏模式设置"
+
+msgid "Gold: "
+msgstr "金币："
+
+msgid "Import Saves"
+msgstr "导入存档"
+
+msgid "Increase Brightness"
+msgstr "提高屏幕亮度"
+
+msgid "Lightforge"
+msgstr "光之军刀"
+
+msgid "Limit FPS"
+msgstr "限制帧率"
+
+msgid "Loading Class Data Failed"
+msgstr "职业数据加载失败"
+
+msgid "Loading Monster Data Failed"
+msgstr "怪物数据加载失败"
+
+msgid "Loading Text Data Failed"
+msgstr "文本数据加载失败"
+
+msgid "Manages frame rate to balance performance, reduce tearing, or save power."
+msgstr "管理帧率以平衡性能、减少撕裂或节省电量。"
+
+msgid "Menu Button"
+msgstr "菜单键"
+
+msgid "Misc"
+msgstr "杂项"
+
+msgid "Miscellaneous items"
+msgstr "杂项商品"
+
+msgid "Mod Settings"
+msgstr "模组设置"
+
+msgid "Mods"
+msgstr "模组"
+
+msgid "Moves the automap down when active."
+msgstr "自动地图打开时向下移动。"
+
+msgid "Moves the automap left when active."
+msgstr "自动地图打开时向左移动。"
+
+msgid "Moves the automap right when active."
+msgstr "自动地图打开时向右移动。"
+
+msgid "Moves the automap up when active."
+msgstr "自动地图打开时向上移动。"
+
+msgid "Nothing to repair"
+msgstr "没有需要修理的物品"
+
+msgid "Open side Party panel."
+msgstr "打开侧边队伍面板。"
+
+msgid "Packs your heroes and settings into a .zip archive that you choose a name for."
+msgstr "把英雄与设置打包成 .zip，文件名由你选择。"
+
+msgid "Party"
+msgstr "队伍"
+
+msgid "Per-pixel Lighting"
+msgstr "逐像素光照"
+
+msgid "Ping: {:d} ms"
+msgstr "延迟：{:d} 毫秒"
+
+msgid "Ping: {:d} ms (RELAYED)"
+msgstr "延迟：{:d} 毫秒（中继）"
+
+msgid "Premium"
+msgstr "高级"
+
+msgid "Premium items"
+msgstr "高级商品"
+
+msgid "Press {} to load last save."
+msgstr "按 {} 读取最近的存档。"
+
+msgid "Press {} to restart in town."
+msgstr "按 {} 回城重新开始。"
+
+msgid "Press {} to return to Main Menu."
+msgstr "按 {} 返回主菜单。"
+
+msgid "Quality of the resampler, from 0 (lowest) to 5 (highest)."
+msgstr "重采样质量，0（最低）到 5（最高）。"
+
+msgid "Repair"
+msgstr "修理"
+
+msgid "Repair All"
+msgstr "全部修理"
+
+msgid "Repair a single item"
+msgstr "修理单件物品"
+
+msgid "Restores heroes from an archive made here. The saves on this device are replaced, not merged."
+msgstr "从本应用生成的压缩包恢复英雄。本机存档会被替换，不会合并。"
+
+msgid "Right click to inspect"
+msgstr "右键查看详情"
+
+msgid "Saves imported. Choose a hero again to see them."
+msgstr "存档已导入，重新选择英雄即可看到。"
+
+msgid "Server failed to decrypt your packet. Check if you typed the password correctly."
+msgstr "服务器无法解密你的数据包，请确认密码输入正确。"
+
+msgid "Show Party Information"
+msgstr "显示队伍信息"
+
+msgid "Show latency statistics for another player."
+msgstr "查看其他玩家的延迟统计。"
+
+msgid "Stash size invalid. If you attempt to access your stash, data will be overwritten!!"
+msgstr "仓库大小无效。若访问仓库，数据将被覆盖！！"
+
+msgid "Stash version invalid. If you attempt to access your stash, data will be overwritten!!"
+msgstr "仓库版本无效。若访问仓库，数据将被覆盖！！"
+
+msgid "Subtile lighting for smoother light gradients."
+msgstr "更细的光照单元，光影过渡更平滑。"
+
+msgid "The host is running the shareware edition."
+msgstr "房主运行的是共享版。"
+
+msgid "The save transfer failed."
+msgstr "存档传输失败。"
+
+msgid "Trade / Repair"
+msgstr "交易 / 修理"
+
+msgid "Use visual grid-based store interface instead of text-based menus. Both store and inventory panels open together."
+msgstr "用网格化的商店界面替代文字菜单，商店与背包面板会同时打开。"
+
+msgid "Version {:s}"
+msgstr "版本 {:s}"
+
+msgid "Version {:s} by {:s}"
+msgstr "版本 {:s}，作者 {:s}"
+
+msgid "Visual Store UI"
+msgstr "网格化商店界面"
+
+msgid "Waiting for you to pick an archive..."
+msgstr "等待你选择压缩包……"
+
+msgid "Waiting for you to pick where to save..."
+msgstr "等待你选择保存位置……"
+
+msgid "You have died"
+msgstr "你已死亡"
+
+msgid "You need to full version of the game to join this game."
+msgstr "加入本游戏需要完整版游戏数据。"
+
+msgid "Your saves are in the archive you picked."
+msgstr "存档已写入你选择的压缩包。"
+
+# ── 内建 lua 模组的显示名 ──────────────────────────────────────────
+# Source/options.cpp:75 硬编码了这四个模组 id，而仓库里只有 mods/hf 带
+# manifest.ini，所以模组页直接拿模组目录名当显示名（ModEntry::displayName，
+# options.cpp:1669）。这个显示名会走 OptionEntryBase::GetName() 的 _()
+# （options.cpp:288），补 msgstr 就能改名，不用动引擎也不用给模组造文件。
+# “艾德莉亚补充法力值”沿用上游对 "Adria Refills Mana" 的译法。
+msgid "clock"
+msgstr "时钟"
+
+msgid "adria_refills_mana"
+msgstr "艾德莉亚补充法力值"
+
+msgid "Floating Numbers - Damage"
+msgstr "浮动数字 - 伤害"
+
+msgid "Floating Numbers - XP"
+msgstr "浮动数字 - 经验"
+
+msgid "hf"
+msgstr "地狱火"
+
+# ── _DEBUG 版才出现的键位动作 ──────────────────────────────────────
+# diablo.cpp:2219 的 AddAction 是全文件唯一没包 N_() 的：显示名走
+# KeymapperOptions::Action::GetName() 的 _(name)（options.cpp:1198），所以
+# 只要目录里有这两条，键位映射页末尾就不会露英文。源码那边也补了 N_()，
+# 下次重新抽取 .pot 就会带上。
+msgid "Debug toggle"
+msgstr "调试开关"
+
+msgid "Programming is like magic."
+msgstr "编程就像魔法。"
+
+# ── 语言列表 ──────────────────────────────────────────────────────
+# 上游用“自称名”列语言（Türkçe、Русский、עברית……），未翻译的界面这样最
+# 好认；但中文界面里，一个不认识希腊字母的人看到 Ελληνικά 并不知道那是
+# 希腊语。GetListDescription() 已改为过 _()（options.cpp:1079），这里把每个
+# 自称名换成中文名；没有条目的语言（含 ini 里的未知语言码）仍显示原文。
+msgid "Dansk"
+msgstr "丹麦语"
+
+msgid "Deutsch"
+msgstr "德语"
+
+msgid "Eesti"
+msgstr "爱沙尼亚语"
+
+msgid "English"
+msgstr "英语"
+
+msgid "Español"
+msgstr "西班牙语"
+
+msgid "Français"
+msgstr "法语"
+
+msgid "Hrvatski"
+msgstr "克罗地亚语"
+
+msgid "Italiano"
+msgstr "意大利语"
+
+msgid "Magyar"
+msgstr "匈牙利语"
+
+msgid "Polski"
+msgstr "波兰语"
+
+msgid "Português do Brasil"
+msgstr "葡萄牙语（巴西）"
+
+msgid "Română"
+msgstr "罗马尼亚语"
+
+msgid "Suomi"
+msgstr "芬兰语"
+
+msgid "Svenska"
+msgstr "瑞典语"
+
+msgid "Türkçe"
+msgstr "土耳其语"
+
+msgid "Čeština"
+msgstr "捷克语"
+
+msgid "Ελληνικά"
+msgstr "希腊语"
+
+msgid "беларуская"
+msgstr "白俄罗斯语"
+
+msgid "Български"
+msgstr "保加利亚语"
+
+msgid "Русский"
+msgstr "俄语"
+
+msgid "Українська"
+msgstr "乌克兰语"
+
+msgid "עברית"
+msgstr "希伯来语"
+
+msgid "日本語"
+msgstr "日语"
+
+msgid "한국어"
+msgstr "韩语"
+
+msgid "汉语"
+msgstr "简体中文"
+
+msgid "漢語"
+msgstr "繁體中文"
+
+# ---------------------------------------------------------------------------
+# 「关于与许可」页（Source/DiabloUI/support_lines.cpp 的 SupportLines）。
+#
+# 这一页是分发告知，不是界面标签：英文 msgid 写在源码里，中文译文放在这里，
+# 因此切到英文语言时同一页也成立。页首的产品名由 UiSupportDialog() 取
+# gszProductName 动态插入，不在本文件里，避免文案落后于实际构建。
+# 主菜单项沿用上游的 msgid "Support"，这里改成页面真正的名字。
+# ---------------------------------------------------------------------------
+
+msgid "Support"
+msgstr "关于与许可"
+
+msgid "Port author: Li Chen"
+msgstr "移植作者：李晨"
+
+msgid "Upstream author: Diasurgical and the DevilutionX contributors"
+msgstr "上游作者：Diasurgical 与 DevilutionX 作者"
+
+msgid "\tThis project: github.com/IChuJianI/HDevilutionX"
+msgstr "\t本项目地址：github.com/IChuJianI/HDevilutionX"
+
+msgid "\tUpstream project: github.com/diasurgical/devilutionX"
+msgstr "\t上游项目地址：github.com/diasurgical/devilutionX"
+
+msgid "This build modifies the DevilutionX source: it adds the OpenHarmony video, audio, input and save channels, the Chinese bitmap font pipeline and the full-screen presentation for PC."
+msgstr "本构建修改了 DevilutionX 源码：新增 OpenHarmony 的视频、音频、输入与存档通路，中文字形的点位图集管线，以及电脑端的满屏呈现。"
+
+msgid "Original game files are not included"
+msgstr "不含原版游戏文件"
+
+msgid "\tThis application ships no file from the retail game: no diabdat.mpq, no spawn.mpq, no patch_w.mpq. Sprites, voices, music, dungeons and saves are loaded from a copy of the game that you own."
+msgstr "\t本应用不含任何原版游戏文件：没有 diabdat.mpq，没有 spawn.mpq，也没有 patch_w.mpq。贴图、语音、音乐、地牢与存档都从你本人拥有的游戏副本中读取。"
+
+msgid "\tIt does carry what the upstream DevilutionX repository puts beside its source: widescreen interface and cutscene images, the item, monster and quest data tables, and bitmap font atlases. The upstream project distributes those under the license named below, while the artwork and wording they reproduce remain Blizzard's."
+msgstr "\t但包含了上游 DevilutionX 仓库与源码一同发布的素材：宽屏界面与过场图片、物品/怪物/任务数据表、位图字体图集。这些素材由上游项目按下文所列许可分发，其中的美术与文字原貌仍归暴雪所有。"
+
+msgid "License of this application"
+msgstr "本应用的许可"
+
+msgid "\tThe DevilutionX code in this build is covered by the Sustainable Use License, version 1.0, by Diasurgical: non-commercial use only, distribution must be free of charge, every recipient must receive a copy of those terms, and a modified copy must state that it was modified. The license text is included in this application package."
+msgstr "\t本应用中的 DevilutionX 代码适用 Diasurgical 的 Sustainable Use License（可持续使用许可）1.0 版：仅限非商业使用，分发必须免费，取得副本的每个人都应同时拿到这些条款，修改过的副本必须注明已被修改。许可全文已随本应用包一同提供。"
+
+msgid "\tThis application is distributed free of charge for non-commercial use. It is not sold, not bundled with paid services, and carries no advertising."
+msgstr "\t本应用以免费、非商业的方式分发：不出售、不捆绑付费服务，也不含任何广告。"
+
+msgid "Fonts"
+msgstr "字体"
+
+msgid "\tThe Chinese glyphs in the interface are bitmap atlases derived from Noto Sans CJK SC, copyright 2014-2021 Adobe; Noto is a trademark of Google Inc. The atlases are licensed under the SIL Open Font License 1.1: the font may be used, studied, copied and modified, but may not be sold by itself, and every copy must keep this notice and the license text. The full license text is included in this application package."
+msgstr "\t界面里的中文字形是由 Noto Sans CJK SC 生成的点位图集，该字体版权归 2014-2021 Adobe，Noto 是 Google Inc. 的商标。这些图集适用 SIL Open Font License 1.1：字体可以被使用、研究、复制与修改，但不得单独出售，且每一份副本都必须附带本声明与许可全文。许可全文已随本应用包一同提供。"
+
+msgid "Third-party components"
+msgstr "第三方组件"
+
+msgid "\tDevilutionX - Sustainable Use License 1.0 - the DevilutionX authors"
+msgstr "\tDevilutionX - 可持续使用许可 1.0 - DevilutionX 作者"
+
+msgid "\tSDL 3 - zlib license - Sam Lantinga and contributors"
+msgstr "\tSDL 3 - zlib 许可 - Sam Lantinga 及贡献者"
+
+msgid "\tSDL3_mixer - zlib license - Sam Lantinga and contributors"
+msgstr "\tSDL3_mixer - zlib 许可 - Sam Lantinga 及贡献者"
+
+msgid "\tSDL3_image - zlib license - Sam Lantinga and contributors"
+msgstr "\tSDL3_image - zlib 许可 - Sam Lantinga 及贡献者"
+
+msgid "\tlibpng - libpng License - The PNG Reference Library Authors"
+msgstr "\tlibpng - libpng 许可 - The PNG Reference Library Authors"
+
+msgid "\tLua 5.4 - MIT license - Lua.org, PUC-Rio"
+msgstr "\tLua 5.4 - MIT 许可 - Lua.org、PUC-Rio"
+
+msgid "\tfmt - MIT license - Victor Zverovich and {fmt} contributors"
+msgstr "\tfmt - MIT 许可 - Victor Zverovich 及 {fmt} 贡献者"
+
+msgid "\tSheenBidi - Apache License 2.0 - Muhammad Tayyab Akram"
+msgstr "\tSheenBidi - Apache 许可 2.0 - Muhammad Tayyab Akram"
+
+msgid "\tmpqfs - MIT license - mpqfs contributors"
+msgstr "\tmpqfs - MIT 许可 - mpqfs 贡献者"
+
+msgid "\tbzip2 - bzip2 License - Julian R Seward"
+msgstr "\tbzip2 - bzip2 许可 - Julian R Seward"
+
+msgid "\tlibsmackerdec - GNU Lesser General Public License 2.1 or later - Barry Duncan"
+msgstr "\tlibsmackerdec - GNU 宽通用公共许可证 2.1 或更高版本 - Barry Duncan"
+
+msgid "\tsol2 - MIT license - Rapptz, ThePhD and contributors"
+msgstr "\tsol2 - MIT 许可 - Rapptz、ThePhD 及贡献者"
+
+msgid "\tmagic_enum - MIT license - Daniil Goncharov"
+msgstr "\tmagic_enum - MIT 许可 - Daniil Goncharov"
+
+msgid "\tunordered_dense - MIT license - Martin Leitner-Ankerl"
+msgstr "\tunordered_dense - MIT 许可 - Martin Leitner-Ankerl"
+
+msgid "\tPicoSHA2 - MIT license - okdshin"
+msgstr "\tPicoSHA2 - MIT 许可 - okdshin"
+
+msgid "\ttl::expected - CC0 1.0 Universal - Sy Brand"
+msgstr "\ttl::expected - CC0 1.0 公共领域奉献 - Sy Brand"
+
+msgid "\tdr_mp3 - public domain or MIT-0 - Joshua Atkinson"
+msgstr "\tdr_mp3 - 公有领域或 MIT-0 - Joshua Atkinson"
+
+msgid "\tzlib - zlib license - Jean-loup Gailly and Mark Adler, supplied by the system runtime"
+msgstr "\tzlib - zlib 许可 - Jean-loup Gailly 与 Mark Adler，由系统运行库提供"
+
+msgid "\tlibc++ - Apache License 2.0 with LLVM exception - the LLVM Project"
+msgstr "\tlibc++ - Apache 许可 2.0 附 LLVM 例外条款 - LLVM 项目"
+
+msgid "Disclaimer"
+msgstr "免责声明"
+
+msgid "\tDiablo - Copyright (c) 1996 Blizzard Entertainment, Inc. All rights reserved. Diablo and Blizzard Entertainment are trademarks or registered trademarks of Blizzard Entertainment, Inc. in the U.S. and/or other countries."
+msgstr "\tDiablo - Copyright (c) 1996 Blizzard Entertainment, Inc. 保留所有权利。Diablo 与 Blizzard Entertainment 是 Blizzard Entertainment, Inc. 在美国和/或其他国家和地区的商标或注册商标。"
+
+msgid "\tThis application and any of its maintainers are in no way associated with or endorsed by Blizzard Entertainment."
+msgstr "\t本应用及其任何维护者与 Blizzard Entertainment 之间不存在任何关联，也未获得其认可。"

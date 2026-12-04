@@ -1,0 +1,43 @@
+# --- IDE / 本机配置 ---
+/oh_modules
+**/build
+/.hvigor
+.cxx
+/.clangd
+/.clang-format
+/.clang-tidy
+**/.test
+/.appanalyzer
+/.bitfun
+/local.properties
+
+# 签名配置含口令与本机证书路径，绝不入库；模板见 build-profile.json5.sample
+/build-profile.json5
+
+# --- 本机构建产物（可由 ohos/build_native.sh 重新生成）---
+/build-ohos/
+/dist/
+/entry/libs/
+*.hap
+*.hsp
+*.Mapping*.txt
+*.log
+
+# --- 上游原始快照，不是本仓库的分发物 ---
+/DevilutionX-master/
+
+# --- 引擎自带素材：build_native.sh 从 DevilutionX-ohos/assets 拷来，可重建 ---
+# 例外：中文字形图集只能在设备上从 Noto 烘，译文与许可文本很小，随仓库带着。
+/entry/src/main/resources/rawfile/assets/*/
+!/entry/src/main/resources/rawfile/assets/fonts/
+/entry/src/main/resources/rawfile/assets/fonts/*
+!/entry/src/main/resources/rawfile/assets/fonts/zh_CN/
+/entry/src/main/resources/rawfile/assets/ASSETS_VERSION
+
+# --- 宣传素材：渲染脚本入库，截图与成品不入库（含暴雪游戏画面）---
+/tools/promo/promo_src/
+/store/
+
+# --- Python ---
+__pycache__/
+*.py[cod]

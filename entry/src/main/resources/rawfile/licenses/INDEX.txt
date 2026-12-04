@@ -1,0 +1,52 @@
+HDevilutionX 随包许可文本 / bundled license texts
+================================================
+
+生成方式：`python3 ohos/tools/make_licenses.py`（脚本在本目录的上一级 tools 下）。
+本目录里的每一份文本都逐字取自构建实际使用的源文件，因此不会与链入的库脱节；
+只有 Lua 的 MIT 文本与 LLVM 例外条款不在工作区内，它们存放于 ohos/Licenses，
+并在文件头记录了来源。
+
+游戏内「关于与许可」页（主菜单 -> 关于与许可）是这些条款的摘要与索引；本目录是
+其全文。Sustainable Use License 与 SIL Open Font License 都要求「取得副本的人也
+得到条款文本」，Apache-2.0 与 LGPL-2.1 对被打进 HAP 的运行库有同样的要求，所以
+这些文本随应用一起分发，而不是只写在仓库里。
+
+组件 -> 文本：
+
+devilutionx-sustainable-use-license.txt      DevilutionX - Sustainable Use License 1.0 - Diasurgical 与 DevilutionX 作者
+noto-sans-cjk-sc-sil-ofl-1.1.txt             Noto Sans CJK SC - SIL Open Font License 1.1 - 2014-2021 Adobe；Noto 为 Google Inc. 商标
+sdl3-zlib.txt                                SDL 3 - zlib license - Sam Lantinga and contributors
+sdl3_mixer-zlib.txt                          SDL3_mixer - zlib license - Sam Lantinga and contributors
+sdl3_image-zlib.txt                          SDL3_image - zlib license - Sam Lantinga and contributors
+libpng-license.txt                           libpng - libpng License - The PNG Reference Library Authors
+lua-mit.txt                                  Lua 5.4 - MIT license - Lua.org, PUC-Rio
+fmt-mit.txt                                  fmt - MIT license - Victor Zverovich and {fmt} contributors
+sheenbidi-apache-2.0.txt                     SheenBidi - Apache License 2.0 - Muhammad Tayyab Akram
+mpqfs-mit.txt                                mpqfs - MIT license - mpqfs contributors
+bzip2-license.txt                            bzip2 - bzip2 License - Julian R Seward
+libsmackerdec-lgpl-2.1.txt                   libsmackerdec - GNU LGPL 2.1 or later - Barry Duncan
+sol2-mit.txt                                 sol2 - MIT license - Rapptz, ThePhD and contributors
+magic_enum-mit.txt                           magic_enum - MIT license - Daniil Goncharov
+unordered-dense-mit.txt                      unordered_dense - MIT license - Martin Leitner-Ankerl
+picosha2-mit.txt                             PicoSHA2 - MIT license - okdshin
+tl-expected-cc0.txt                          tl::expected - CC0 1.0 Universal（公共领域奉献） - Sy Brand
+dr_mp3-public-domain-or-mit0.txt             dr_mp3 - 公有领域或 MIT-0（二选一） - Joshua Atkinson
+zlib-zlib-license.txt                        zlib - zlib license - Jean-loup Gailly and Mark Adler
+libcxx-apache-2.0-with-llvm-exception.txt    libc++ - Apache License 2.0 with LLVM exception - the LLVM Project
+
+每份文本的文件头除来源路径外还有一行 Note，说明该组件在本构建里的链接方式；静态链接
+的 LGPL 组件（libsmackerdec）其全部源码就在本仓库 third_party/libsmackerdec/，替换或
+重新链接该库的材料齐备。Noto 一栏的署名抄自设备字体自身的 name 表，而不是上游仓库里
+那份属于 Charis 字体的 OFL 前言。
+
+本应用不重新分发原版游戏的任何文件，游戏数据需由玩家本人提供；随包的 assets/ 素材
+（数据表、宽屏图片、字体图集）取自上游 DevilutionX 仓库，与源码同许可，它们所还原的
+美术与文字原始版权仍归 Blizzard。Diablo 与 Blizzard Entertainment 是 Blizzard
+Entertainment, Inc. 的商标或注册商标，本应用与 Blizzard Entertainment 无关联也未获其
+认可。
+
+移植作者：李晨（Li Chen）
+本项目地址：github.com/IChuJianI/HDevilutionX
+
+上游作者：Diasurgical 与 DevilutionX 作者
+上游项目地址：github.com/diasurgical/devilutionX

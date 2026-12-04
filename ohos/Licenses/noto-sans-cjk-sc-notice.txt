@@ -1,0 +1,54 @@
+Noto Sans CJK SC -- copyright, trademark and license notice
+===========================================================
+
+Provenance of the notices below
+-------------------------------
+The four quoted lines are the strings carried inside the font file itself, read
+from its OpenType 'name' table (IDs 0, 7, 13 and 14) directly on the device:
+
+    file        /system/fonts/NotoSansCJK-Regular.ttc
+    font index  2
+    name        Noto Sans CJK SC, Regular
+    version     2.004;hotconv 1.0.118;makeotfexe 2.5.65603
+    PostScript  NotoSansCJKsc-Regular
+    project     https://www.google.com/get/noto/  (notofonts/noto-cjk)
+
+Copyright notice (name ID 0)
+    (C) 2014-2021 Adobe (http://www.adobe.com/).
+
+Trademark notice (name ID 7)
+    Noto is a trademark of Google Inc.
+
+License notice (name ID 13)
+    This Font Software is licensed under the SIL Open Font License, Version 1.1.
+    This Font Software is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
+    CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font
+    License for the specific language, permissions and limitations governing your
+    use of this Font Software.
+
+License URL (name ID 14)
+    http://scripts.sil.org/OFL
+
+How this build uses that font
+-----------------------------
+No font binary is redistributed by this application. `ohos/tools/make_cjk_clx.py`
+reads the font above on the device and bakes bitmap glyph atlases into
+`entry/src/main/resources/rawfile/assets/fonts/zh_CN/*.clx`. For CJK rows the engine
+loads two layers -- a base page and a language override (see
+`DevilutionX-ohos/Source/engine/render/text_render.cpp:205-216`) -- so the same tool,
+with `--fallback`, also writes 492 *empty* placeholder pages (256 zero-width slots
+each, 1,263,456 bytes in total) one level up under `assets/fonts/`. Those pages carry
+no glyph data taken from the font, and a real page from a player-supplied fonts.mpq
+is left in place ahead of them.
+
+The zh_CN atlases are derivative works of the font data, so the OFL-1.1 terms and
+this notice accompany every copy of them.
+
+Under the OFL a Reserved Font Name may not be used by a derivative font work;
+this build publishes no font and uses the name "Noto" for nothing it ships. The
+original font is not sold by this application, and it stays under the OFL-1.1.
+
+The license text below is the SIL Open Font License 1.1 body, taken verbatim from
+`DevilutionX-ohos/Packaging/resources/LICENSE.OFL.txt`. Only that body is reused:
+the preamble of the upstream file declares the copyright of the "Charis" font,
+which is not the font used here, so it is deliberately not carried over.
